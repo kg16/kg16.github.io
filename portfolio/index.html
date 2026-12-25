@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kriti Goyal · Model</title>
-<meta name="description" content="Kriti Goyal, model and dancer based in San Francisco. Runway, editorial, bridal couture and beauty. Showstopper for Varuna Jitesh, Top 32 at Miss Universe India.">
+<meta name="description" content="Kriti Goyal, model and dancer based in San Francisco. Runway, editorial, bridal couture and beauty. Bridal couture showstopper, Top 32 at Miss Universe India.">
 <meta name="theme-color" content="#0b0b0b">
 <meta name="color-scheme" content="dark">
 
@@ -131,7 +131,7 @@ figcaption span{color:var(--ink-2);margin-left:.6em}
 
 /* ---------- pitch + contents ---------- */
 .pitch{text-align:center}
-.pitch-line{font:400 clamp(30px,4.6vw,68px)/1.12 var(--serif);max-width:20ch;margin:26px auto 0;letter-spacing:-.01em}
+.pitch-line{font:400 min(7.1vw,clamp(30px,4.6vw,68px))/1.12 var(--serif);max-width:20ch;margin:26px auto 0;letter-spacing:-.01em}
 .pitch-line em{color:var(--ink-2)}
 .pitch-sub{margin:30px auto 0;color:var(--ink-2)}
 .contents{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin:clamp(48px,7vw,90px) auto 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:980px}
@@ -255,6 +255,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;p
   .js .rv,.js .frame img,.js .hero-img img{transition:none;transform:none}
   .scroll-cue::after{animation:none}
 }
+.pitch-line span,.about-copy .lead span{display:block;white-space:nowrap}
+h2,h3,.caps,.about-copy p{text-wrap:balance}
 </style>
 </head>
 <body>
@@ -300,7 +302,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;p
 <section class="pitch" id="book">
   <span class="kicker rv">Model &amp; dancer</span>
   <!-- EDIT ME -->
-  <p class="pitch-line rv">Showstopper for Varuna Jitesh. Crowned Campus Princess. <em>Top 32, Miss Universe India.</em></p>
+  <p class="pitch-line rv"><span>Bridal couture showstopper.</span> <span>Crowned Campus Princess.</span> <span><em>Top 32, Miss Universe India.</em></span></p>
   <p class="caps pitch-sub rv">Machine learning engineer at Apple, by day</p>
   <nav class="contents rv" aria-label="Contents">
     <a href="#digitals"><span data-when="digitals" hidden>Digitals</span><span data-when="no-digitals">Measurements</span></a>
@@ -416,7 +418,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;p
     </div>
     <div class="about-copy rv">
       <!-- EDIT ME -->
-      <p class="lead">Pageant-trained. Couture-tested. <em>Engineer by day.</em></p>
+      <p class="lead"><span>Pageant-trained.</span> <span>Couture-tested.</span> <span><em>Engineer by day.</em></span></p>
       <p>I'm a San Francisco model working in runway, editorial, bridal couture and beauty.</p>
       <p>I dance ballroom, heels and Bollywood, so movement, dance photography and video are where I'm happiest. Available for runway, lookbooks, campaigns, bridal and dance projects anywhere in the US.</p>
     </div>
