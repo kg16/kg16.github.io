@@ -22,7 +22,7 @@
   /* ---------- cover: slow crossfade between a few photos ---------- */
   const tpl = $('#cover-slides');
   if (tpl && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
-    const FADE = 1800, hold = tpl.dataset.hold * 1000, credit = $('.hero-credit', cover);
+    const FADE = 1100, hold = tpl.dataset.hold * 1000, credit = $('.hero-credit', cover);
     const slides = [$('.hero-img', cover), ...tpl.content.cloneNode(true).children];
     let at = 0, timer = 0, paused = false, visible = true, busy = false;
     const pause = document.createElement('button');
