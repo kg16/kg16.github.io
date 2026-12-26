@@ -1,6 +1,6 @@
 @font-face {
         font-family: "stix";
-        src: url(../font/stix.ttf);
+        src: url(../font/stix-latin.woff2) format("woff2");
         font-display: swap;
 }
 
@@ -60,7 +60,6 @@ a:focus-visible{
 .landing-bg-a{ opacity: 1; }
 .landing-bg-b{
 	opacity: 0;
-	background-image: url(../images/landing-L1050772.jpg); /* fallback for the second layer */
 }
 
 /* Dark gradient overlay sits above the bg layers, below the content */
@@ -651,7 +650,7 @@ a.nav-active .side-nav-element .fab{
   100% { transform: rotate( 0.0deg) }
 }
 
-#recognition{
+#recognition, #work{
 	max-width: min(900px, 92%);
 	margin-left: auto;
 	margin-right: auto;
@@ -663,12 +662,12 @@ a.nav-active .side-nav-element .fab{
 	align-items: start;
 }
 
-#recognition h1{
+#recognition h1, #work h1{
 	grid-column: 1 / -1;
 	text-align: center;
 }
 
-#recognition .container{
+#recognition .container, #work .container{
 	width: auto;
 	max-width: none;
 	background: #ffffff;
@@ -681,14 +680,14 @@ a.nav-active .side-nav-element .fab{
 	transition: box-shadow 0.25s ease, transform 0.25s ease, border-left-color 0.25s ease;
 }
 
-#recognition .container:hover{
+#recognition .container:hover, #work .container:hover{
 	box-shadow: 0 8px 24px -8px rgba(0, 64, 128, 0.15);
 	transform: translateY(-2px);
 	border-left-color: #1a4a3a;
 }
 
 @media (max-width: 900px){
-	#recognition{
+	#recognition, #work{
 		grid-template-columns: 1fr;
 		padding-left: 5vw;
 		padding-right: 5vw;
@@ -1252,7 +1251,7 @@ ol.timeline::before{
 	}
 
 	/* Achievements: cleaner card layout on small screens */
-	#recognition .container{
+	#recognition .container, #work .container{
 		width: 100%;
 		padding: 14px 18px;
 	}
@@ -1267,7 +1266,7 @@ ol.timeline::before{
 	.achievement-title{
 		flex-basis: 100%;
 	}
-	#recognition .row{
+	#recognition .row, #work .row{
 		flex-direction: column;
 	}
 
@@ -1312,3 +1311,41 @@ ol.timeline::before{
 	.landing-bg{ transition: none !important; }
 	.wave, #love, #landing-chevron-btn { animation: none !important; }
 }
+
+/* ---------- Contact buttons (opening screen + contact section) ---------- */
+.contact-buttons{ display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.btn-contact{
+	display: inline-flex; align-items: center; gap: 8px;
+	min-height: 44px; padding: 8px 20px; border-radius: 999px;
+	font-size: 1rem; line-height: 1; text-decoration: none;
+	border: 1px solid #267d66; color: #1f6b57; background: #fff;
+	transition: background-color .2s, color .2s;
+}
+.btn-contact:hover, .btn-contact:focus-visible{ background: #267d66; color: #fff; text-decoration: none; }
+#contact{ text-align: center; padding-bottom: 72px; }
+#contact p{ margin-bottom: 22px; }
+.landing-buttons{ margin-top: 22px; }
+.landing-buttons .btn-contact{ background: rgba(0,0,0,.35); border-color: rgba(255,255,255,.7); color: #fff; }
+.landing-buttons .btn-contact:hover, .landing-buttons .btn-contact:focus-visible{ background: #fff; color: #1a1a1a; }
+#landing-header{ top: auto; bottom: calc(4vh + 72px); }
+#landing-header #heading-name{ margin-bottom: 4px; }
+@media (min-width: 901px){ #heading-name{ font-size: clamp(4rem, 11.5vh, 6rem); } }
+@media (max-width: 900px){
+	#landing-header{ top: auto; bottom: calc(4vh + 66px); }
+	.contact-buttons{ gap: 8px; }
+	.btn-contact{ padding: 8px 14px; font-size: .95rem; }
+}
+@media (max-width: 360px){
+	.contact-buttons{ flex-wrap: nowrap; }
+	.btn-contact{ padding: 8px 14px; }
+	.btn-contact i{ display: none; }
+	#landing-header #heading-name{ font-size: 2.3rem; }
+}
+
+.work-more{ font-size: .98rem; color: #5a5a5a; margin: 8px 0 0; }
+.work-more a{ color: #267d66; }
+.heading-subtitle{ text-wrap: balance; }
+.achievement-date{ white-space: nowrap; }
+#landing-header{ text-shadow: 0 1px 14px rgba(0,0,0,.65), 0 0 3px rgba(0,0,0,.45); }
+
+#work .achievement-content a{ text-decoration: underline; text-underline-offset: 3px; font-weight: 600; white-space: nowrap; }

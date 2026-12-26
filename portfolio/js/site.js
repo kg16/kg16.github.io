@@ -15,9 +15,10 @@
   /* video poster only once the runway clip section is live (avoids a 404 while hidden) */
   $$('video[data-poster]').forEach(v => { if (!v.closest('[hidden]')) v.poster = v.dataset.poster; });
 
-  /* ---------- header turns solid after the cover ---------- */
+  /* ---------- header darkens as soon as the page moves ---------- */
   const bar = $('#top-bar'), cover = $('#cover');
-  new IntersectionObserver(([e]) => bar.classList.toggle('solid', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' }).observe(cover);
+  const solid = () => bar.classList.toggle('solid', scrollY > 80);
+  addEventListener('scroll', solid, { passive: true }); solid();
 
   /* ---------- cover: slow crossfade between a few photos ---------- */
   const tpl = $('#cover-slides');
@@ -78,7 +79,7 @@
   /* ---------- reveal on scroll ---------- */
   const rv = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); }
-  }), { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+  }), { rootMargin: '0px 0px 30% 0px' });
   $$('.rv').forEach(el => rv.observe(el));
 
   /* ---------- prefetch the full-screen version while someone looks ---------- */

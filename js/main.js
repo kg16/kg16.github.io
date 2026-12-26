@@ -66,6 +66,7 @@ $(window).scroll(function () {
 			// Swap roles
 			var tmp = front; front = back; back = tmp;
 			currentIdx = nextIdx;
+			preloadNext();
 		});
 	}
 
@@ -77,18 +78,15 @@ $(window).scroll(function () {
 		if (timer) { clearInterval(timer); timer = null; }
 	}
 
-	// Lazy-load the OTHER images after first paint, in idle time
-	function lazyLoadRest() {
-		images.forEach(function (entry, i) {
-			if (i === startIdx) return; // already loading via inline preload
-			var img = new Image();
-			img.src = entry.src;
-		});
+	// Load each photo just before it is needed, not all at once
+	function preloadNext() {
+		var img = new Image();
+		img.src = images[(currentIdx + 1) % images.length].src;
 	}
 	if ("requestIdleCallback" in window) {
-		requestIdleCallback(lazyLoadRest, { timeout: 2000 });
+		requestIdleCallback(preloadNext, { timeout: 1000 });
 	} else {
-		setTimeout(lazyLoadRest, 1500);
+		setTimeout(preloadNext, 800);
 	}
 
 	// Visibility tracking: pause when offscreen, advance one + resume when back
@@ -140,7 +138,7 @@ $(window).scroll(function () {
 (function () {
 	if (!("IntersectionObserver" in window)) return;
 
-	var sectionIds = ["about", "journey", "skills", "recognition"];
+	var sectionIds = ["about", "journey", "work", "skills", "recognition"];
 	var navLinks = {};
 	sectionIds.forEach(function (id) {
 		var el = document.querySelector('#side-nav a[href="#' + id + '"]');
