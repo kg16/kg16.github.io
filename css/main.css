@@ -1342,8 +1342,6 @@ ol.timeline::before{
 	#landing-header #heading-name{ font-size: 2.3rem; }
 }
 
-.work-more{ font-size: .98rem; color: #5a5a5a; margin: 8px 0 0; }
-.work-more a{ color: #267d66; }
 .heading-subtitle{ text-wrap: balance; }
 .achievement-date{ white-space: nowrap; }
 #landing-header{ text-shadow: 0 1px 14px rgba(0,0,0,.65), 0 0 3px rgba(0,0,0,.45); }
