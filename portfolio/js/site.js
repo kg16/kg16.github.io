@@ -86,12 +86,11 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   $$('.duo').forEach((el, n) => {
     const items = $$('.duo-item', el), dots = $$('.duo-dots button', el);
-    const aside = $('.aside--duo', el.parentElement), HOLD = 3600;
+    const HOLD = 3600;
     let at = 0, timer = 0, visible = false, stopped = still;
     const set = k => {
       at = k;
       el.classList.toggle('alt', k === 1);
-      if (aside) aside.classList.toggle('alt', k === 1);
       items.forEach((f, i) => { f.tabIndex = i === k ? 0 : -1; f.setAttribute('aria-hidden', i !== k); });
       dots.forEach((b, i) => i === k ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
     };
