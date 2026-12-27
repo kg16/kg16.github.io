@@ -82,6 +82,34 @@
   }), { rootMargin: '0px 0px 30% 0px' });
   $$('.rv').forEach(el => rv.observe(el));
 
+  /* ---------- two photos taking turns in one frame ---------- */
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $$('.duo').forEach((el, n) => {
+    const items = $$('.duo-item', el), dots = $$('.duo-dots button', el);
+    const aside = $('.aside--duo', el.parentElement), HOLD = 3600;
+    let at = 0, timer = 0, visible = false, stopped = still;
+    const set = k => {
+      at = k;
+      el.classList.toggle('alt', k === 1);
+      if (aside) aside.classList.toggle('alt', k === 1);
+      items.forEach((f, i) => { f.tabIndex = i === k ? 0 : -1; f.setAttribute('aria-hidden', i !== k); });
+      dots.forEach((b, i) => i === k ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+    };
+    const plan = (wait = HOLD) => {
+      clearTimeout(timer);
+      if (visible && !stopped && !document.hidden) timer = setTimeout(async () => {
+        const img = $('img', items[1 - at]);
+        try { img.loading = 'eager'; await img.decode(); } catch { return plan(); }   // never fade to a photo that is not ready
+        if (!stopped && $('#lb').hidden) set(1 - at);
+        plan();
+      }, wait);
+    };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; plan(2200 + (n % 2) * 1400); }, { threshold: .3 }).observe(el);
+    document.addEventListener('visibilitychange', () => plan());
+    dots.forEach((b, i) => b.addEventListener('click', () => { stopped = true; plan(); set(i); }));   // choosing one stops the fading
+    queueMicrotask(() => set(0));
+  });
+
   /* ---------- prefetch the full-screen version while someone looks ---------- */
   const figs = $$('[data-lb]');
   const saveData = navigator.connection && navigator.connection.saveData;
@@ -122,7 +150,7 @@
     frame.appendChild(pic);
     stage.replaceChildren(frame);
     watchLoad(frame);
-    cap.textContent = fig.dataset.caption || '';
+    cap.textContent = [fig.dataset.caption, fig.dataset.credit].filter(Boolean).join(' · ');
     count.textContent = `${String(cur + 1).padStart(2, '0')} / ${String(figs.length).padStart(2, '0')}`;
     prefetch(figs[(cur + 1) % figs.length]);
     prefetch(figs[(cur - 1 + figs.length) % figs.length]);
