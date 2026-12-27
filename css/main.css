@@ -1349,3 +1349,5 @@ ol.timeline::before{
 #landing-header{ text-shadow: 0 1px 14px rgba(0,0,0,.65), 0 0 3px rgba(0,0,0,.45); }
 
 #work .achievement-content a{ text-decoration: underline; text-underline-offset: 3px; font-weight: 600; white-space: nowrap; }
+#work .achievement-title a{ color: #2f6f5e; }
+#work .achievement-title a:hover, #work .achievement-title a:focus-visible{ text-decoration: underline; text-underline-offset: 3px; }
