@@ -66,6 +66,9 @@ section{--pad:clamp(76px,8.2vw,120px);padding:var(--pad) var(--g) 0;scroll-margi
 .top nav{display:flex;gap:clamp(18px,2.4vw,34px)}
 .top nav a{font:400 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-2);transition:color .3s}
 .top nav a:hover{color:var(--ink)}
+.top nav{align-items:center}
+.top nav .nav-card{padding:10px 14px;border:1px solid var(--gold);color:var(--ink)}
+.top nav .nav-card:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .menu-btn{display:none;background:none;border:0;color:var(--ink);font:400 11px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;padding:8px 0;cursor:pointer}
 @media(max-width:860px){.top nav{display:none}.menu-btn{display:block}}
 .menu{position:fixed;inset:0;z-index:49;background:var(--bg);display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 var(--g);
@@ -260,6 +263,8 @@ figcaption span{color:var(--ink-2);margin-left:.6em}
 .links a{font:400 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--ink-2);padding:8px 0;border-bottom:1px solid transparent;transition:.3s}
 .links a:hover{color:var(--ink);border-bottom-color:var(--gold)}
 .btn--solid{background:var(--ink);border-color:var(--ink);color:var(--bg);margin-top:clamp(28px,4vw,48px)}
+.btn--card{padding:20px 34px;font-size:12px}
+@media(max-width:860px){.btn--card{display:flex;justify-content:center}}
 .btn--solid:hover{background:var(--gold);border-color:var(--gold);color:var(--bg)}
 .links .card-link{flex:1 1 300px;max-width:400px;padding:22px 24px;border:1px solid var(--line);text-align:left;letter-spacing:0;text-transform:none}
 .links .card-link:hover{border-color:var(--gold)}
@@ -304,8 +309,8 @@ h2,h3,.caps,.about-copy p{text-wrap:balance}
     <a href="#portfolio">Portfolio</a>
     <a href="#digitals"><span data-when="digitals" hidden>Digitals</span><span data-when="no-digitals">Measurements</span></a>
     <a href="#recognition">Recognition</a>
-    <a href="#about">About</a>
     <a href="#bookings">Bookings</a>
+    <a class="nav-card" href="set-card.pdf" download="Kriti-Goyal-comp-card.pdf" data-requires="set-card.pdf">Comp card <span aria-hidden="true">↓</span></a>
   </nav>
   <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
@@ -313,8 +318,8 @@ h2,h3,.caps,.about-copy p{text-wrap:balance}
   <a href="#portfolio">Portfolio</a>
   <a href="#digitals"><span data-when="digitals" hidden>Digitals</span><span data-when="no-digitals">Measurements</span></a>
   <a href="#recognition">Recognition</a>
-  <a href="#about">About</a>
   <a href="#bookings">Bookings</a>
+  <a href="set-card.pdf" download="Kriti-Goyal-comp-card.pdf" data-requires="set-card.pdf">Comp card <span aria-hidden="true">↓</span></a>
 </div>
 
 <main>
@@ -399,7 +404,7 @@ h2,h3,.caps,.about-copy p{text-wrap:balance}
   <p class="extras rv"><span><b>Based</b>San Francisco, travels US-wide</span><span><b>Movement</b>Ballroom, Heels, Bollywood</span><span><b>Languages</b>English, Hindi</span></p>
   <!-- EDIT ME: month the digitals were shot -->
   <p class="note" data-when="digitals" hidden>Digitals are unretouched, in natural light, without makeup. Updated September 2026.</p>
-  <a class="btn" href="set-card.pdf" download data-requires="set-card.pdf" hidden>Download comp card <span aria-hidden="true">↓</span></a>
+  <a class="btn btn--solid btn--card" href="set-card.pdf" download="Kriti-Goyal-comp-card.pdf" data-requires="set-card.pdf">Download comp card <span aria-hidden="true">↓</span></a>
 </section>
 
 <!-- ============ RECOGNITION ============ -->
@@ -440,24 +445,6 @@ h2,h3,.caps,.about-copy p{text-wrap:balance}
   </div>
 </section>
 
-<!-- ============ ABOUT ============ -->
-<section id="about" aria-labelledby="about-t">
-  <header class="chapter-head"><h2 id="about-t">About</h2><span class="count">San Francisco</span></header>
-  <div class="about-wrap">
-    <div class="rv">
-<!-- build:about -->
-<figure class="ph" data-lb data-caption="About" data-credit="Photo: Ashutosh Patwardhan"><div class="frame" style="--lqip:url(data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBYdsYJXdRdHV9+c5l+x0OuiR8AA/P9jxecrC7Bjdj4NWmtscb5ag6+8+fLOaEXNanGZRuGkdPEhQ0BjZqb/m3scjZaH5BKdvvO0iJI0eHPEt25w4CILVed+zzenOXQrxrvj9r+qg+/XM8O1QTTvRhCQr+iFf5yGqoOnN/x+Utk5wT+5RDx5ocnVZs7sw1qpZtnoJuc8aojGAz/HHPP/AgAAAA==)"><picture><source type="image/avif" srcset="img/-ash7354.fe99cc43-640.avif 640w, img/-ash7354.fe99cc43-1080.avif 1080w, img/-ash7354.fe99cc43-1600.avif 1600w, img/-ash7354.fe99cc43-2400.avif 2400w, img/-ash7354.fe99cc43-2400.avif 2400w" sizes="(min-width: 800px) 40vw, 100vw"><img src="img/-ash7354.fe99cc43-1080.jpg" srcset="img/-ash7354.fe99cc43-1080.jpg 1080w, img/-ash7354.fe99cc43-1600.jpg 1600w, img/-ash7354.fe99cc43-1600.jpg 1600w" sizes="(min-width: 800px) 40vw, 100vw" width="12239" height="8170" alt="Portrait of Kriti Goyal in white, looking over her shoulder" loading="lazy" decoding="async"></picture></div></figure><p class="photo-credit">Photo: Ashutosh Patwardhan</p>
-<!-- /build:about -->
-    </div>
-    <div class="about-copy rv">
-      <!-- EDIT ME -->
-      <p class="lead"><span>Pageant-trained.</span> <span>Couture-tested.</span> <span><em>Engineer by day.</em></span></p>
-      <p>I'm a San Francisco model working in runway, editorial, bridal couture and beauty.</p>
-      <p>I dance ballroom, heels and Bollywood, so movement, dance photography and video are where I'm happiest. Available for runway, lookbooks, campaigns, bridal and dance projects anywhere in the US.</p>
-    </div>
-  </div>
-</section>
-
 <!-- ============ BOOKINGS ============ -->
 <section class="contact" id="bookings" aria-labelledby="bookings-t">
   <span class="kicker rv">Bookings &amp; castings</span>
@@ -467,7 +454,7 @@ h2,h3,.caps,.about-copy p{text-wrap:balance}
   <p class="caps sub rv">Independent model · direct bookings</p>
   <div class="links rv">
     <a class="card-link" href="https://www.instagram.com/_kritigoyal/" target="_blank" rel="noopener"><span class="k">See more photos</span><span class="v">Instagram <em>@_kritigoyal</em></span></a>
-    <a href="set-card.pdf" download data-requires="set-card.pdf" hidden>Comp card</a>
+    <a class="card-link" href="set-card.pdf" download="Kriti-Goyal-comp-card.pdf" data-requires="set-card.pdf"><span class="k">For agencies</span><span class="v">Comp card <em>PDF</em></span></a>
     <a class="card-link" href="https://kg16.github.io/" target="_blank" rel="noopener"><span class="k">My tech work</span><span class="v">Engineering <em>website</em></span></a>
   </div>
 </section>
