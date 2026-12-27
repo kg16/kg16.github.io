@@ -24,6 +24,7 @@ $(window).scroll(function () {
 //   - To rotate: set the next image on the hidden layer, then swap
 //     opacities. CSS handles the cross-fade.
 //   - Auto-rotates every ROTATE_MS; tweak the constant below.
+//   - A segment on the right fills from the bottom up in exactly that time.
 //   - Pauses when the landing area is offscreen (battery + perf).
 //   - When the landing comes back into view after being out, it
 //     advances by one (so a different photo greets you each time
@@ -47,8 +48,18 @@ $(window).scroll(function () {
 	var front = layerA;
 	var back  = layerB;
 	var currentIdx = startIdx;
-	var timer = null;
+	var fill = null;       // the segment that is filling right now
 	var isVisible = true;  // landing area visibility
+
+	// One small segment per photo. The segment filling up IS the timer:
+	// when it is full, the photo changes.
+	var ticks = document.getElementById("landing-ticks");
+	var bars = images.map(function () {
+		var seg = document.createElement("i"), bar = document.createElement("b");
+		seg.appendChild(bar);
+		if (ticks) ticks.appendChild(seg);
+		return bar;
+	});
 
 	function applyToLayer(layer, idx) {
 		var img = images[idx];
@@ -66,16 +77,24 @@ $(window).scroll(function () {
 			// Swap roles
 			var tmp = front; front = back; back = tmp;
 			currentIdx = nextIdx;
+			count();
 			preloadNext();
 		});
 	}
 
+	function count() {
+		if (fill) fill.cancel();
+		bars.forEach(function (b, k) { b.style.transform = "scaleY(" + (k < currentIdx ? 1 : 0) + ")"; });
+		var bar = bars[currentIdx];
+		var f = fill = bar.animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], ROTATE_MS);
+		f.onfinish = function () { bar.style.transform = "scaleY(1)"; fill = null; next(); };
+		if (!isVisible || document.hidden) f.pause();
+	}
 	function startTimer() {
-		stopTimer();
-		timer = setInterval(next, ROTATE_MS);
+		if (fill) fill.play(); else count();
 	}
 	function stopTimer() {
-		if (timer) { clearInterval(timer); timer = null; }
+		if (fill) fill.pause();
 	}
 
 	// Load each photo just before it is needed, not all at once
@@ -96,12 +115,13 @@ $(window).scroll(function () {
 			function (entries) {
 				entries.forEach(function (entry) {
 					if (entry.isIntersecting) {
-						if (wasOut) {
-							next();      // advance once on scroll-back
-							wasOut = false;
-						}
 						isVisible = true;
-						startTimer();
+						if (wasOut) {
+							wasOut = false;
+							next();      // advance once on scroll-back (this restarts the timer)
+						} else {
+							startTimer();
+						}
 					} else {
 						isVisible = false;
 						wasOut = true;

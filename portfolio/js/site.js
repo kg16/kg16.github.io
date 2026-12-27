@@ -25,10 +25,11 @@
   if (tpl && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
     const FADE = 1100, hold = tpl.dataset.hold * 1000, credit = $('.hero-credit', cover);
     const slides = [$('.hero-img', cover), ...tpl.content.cloneNode(true).children];
-    let at = 0, timer = 0, paused = false, visible = true, busy = false;
+    let at = 0, fill = null, paused = false, visible = true;
     const pause = document.createElement('button');
     pause.className = 'cover-pause'; pause.type = 'button'; pause.setAttribute('aria-label', 'Pause cover photos');
     cover.append(pause);
+    const bars = slides.map(() => { const i = document.createElement('i'), b = document.createElement('b'); i.append(b); $('.ticks', cover).append(i); return b; });
 
     const ready = async slide => {            // download and decode before it is ever shown
       if (!slide.isConnected) {
@@ -39,19 +40,26 @@
       if (!img.complete) await new Promise((ok, no) => { img.onload = ok; img.onerror = no; });
       await img.decode();
     };
-    const plan = () => { clearTimeout(timer); if (!paused && visible && !document.hidden && !busy) timer = setTimeout(next, hold); };
+    // the segment filling up IS the timer: when it is full, the photo changes
+    const plan = () => { if (fill) paused || !visible || document.hidden ? fill.pause() : fill.play(); };
+    const count = (i, ms) => {
+      bars.forEach((b, k) => { b.style.transform = `scaleY(${k < i ? 1 : 0})`; });
+      const f = fill = bars[i].animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], ms);
+      f.onfinish = () => { bars[i].style.transform = 'scaleY(1)'; fill = null; next(); };
+      plan();
+    };
     async function next() {
-      busy = true;
       const from = slides[at], i = (at + 1) % slides.length, to = slides[i];
-      try { await ready(to); } catch { slides.splice(i, 1); if (at >= i) at--; busy = false; if (slides.length > 1) plan(); return; }
+      try { await ready(to); } catch { slides.splice(i, 1); bars.splice(i, 1)[0].parentNode.remove(); if (at >= i) at--; if (slides.length > 1) count(at, hold); return; }
       from.after(to);                         // newest photo sits on top and fades in over the old one
       to.classList.add('slide'); to.classList.remove('on'); void to.offsetWidth; to.classList.add('on');
+      count(i, FADE + hold);
       credit.style.opacity = 0;
       setTimeout(() => { credit.textContent = to.dataset.credit; credit.style.opacity = 1; }, FADE / 2);
       setTimeout(() => {
         from.classList.add('slide'); from.classList.remove('on');
         from.setAttribute('aria-hidden', 'true'); to.removeAttribute('aria-hidden');
-        at = i; busy = false; plan();
+        at = i;
         ready(slides[(at + 1) % slides.length]).catch(() => {}); // have the next one waiting
       }, FADE + 50);
     }
@@ -61,7 +69,7 @@
     };
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; plan(); }).observe(cover);
     document.addEventListener('visibilitychange', plan);
-    const start = () => { plan(); ready(slides[1]).catch(() => {}); };
+    const start = () => { count(0, hold); ready(slides[1]).catch(() => {}); };
     document.readyState === 'complete' ? start() : addEventListener('load', start, { once: true });
   }
 
@@ -108,6 +116,34 @@
     dots.forEach((b, i) => b.addEventListener('click', () => { stopped = true; plan(); set(i); }));   // choosing one stops the fading
     queueMicrotask(() => set(0));
   });
+
+  /* ---------- gallery on a laptop: a small scroll moves on to the next photo ---------- */
+  const roomy = matchMedia('(min-width: 900px) and (min-height: 560px)');
+  if (!still) {
+    // cover, each chapter title (with its first photo), every other photo, then the section after the gallery
+    const marks = $$('.chapter > .chapter-head, .chapter > .row + .row, #digitals');
+    const topOf = el => Math.round(el.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(el).scrollMarginTop));
+    let last = scrollY, dir = 0, rest = scrollY, byWheel = false, timer = 0;
+    addEventListener('wheel', e => { if (!e.ctrlKey && e.deltaY) byWheel = true; }, { passive: true });
+    const settle = () => {
+      const y = scrollY, from = rest;
+      rest = y;
+      if (!byWheel) return;
+      byWheel = false;
+      if (!roomy.matches || !$('#lb').hidden || !dir) return;
+      const stops = [0, ...marks.map(topOf)];
+      if (y >= stops.at(-1)) return;                                     // past the gallery: scroll freely
+      const near = stops.find(s => Math.abs(s - y) < innerHeight * .12 && Math.abs(s - from) > 4);
+      const to = near ?? (dir > 0 ? stops.find(s => s > y) : stops.findLast(s => s < y));
+      if (to !== undefined && Math.abs(to - y) > 2) scrollTo({ top: to, behavior: 'smooth' });
+    };
+    addEventListener('scroll', () => {
+      if (scrollY !== last) dir = Math.sign(scrollY - last);
+      last = scrollY;
+      if (!('onscrollend' in window)) { clearTimeout(timer); timer = setTimeout(settle, 140); }
+    }, { passive: true });
+    addEventListener('scrollend', settle);
+  }
 
   /* ---------- prefetch the full-screen version while someone looks ---------- */
   const figs = $$('[data-lb]');
